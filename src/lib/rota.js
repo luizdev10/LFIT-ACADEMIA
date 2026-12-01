@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { movimento } from '../motion'
 
 const ler = () => window.location.hash.replace(/^#\/?/, '')
 
@@ -10,6 +11,12 @@ export function useRota() {
     return () => window.removeEventListener('hashchange', f)
   }, [])
   return rota
+}
+
+// Página atual para a transição: rotas listadas em movimento.paginas; senão 'inicio' (seções só rolam, sem cortina).
+export function usePagina() {
+  const rota = useRota()
+  return movimento.paginas.includes(rota) ? rota : 'inicio'
 }
 
 // Rotas: '' (início), 'planos' (página) ou o id de uma seção do início (ex.: 'localizacao').

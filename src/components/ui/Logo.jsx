@@ -24,11 +24,11 @@ export default function Logo({ altura = 40, className = '' }) {
   return (
     <span
       aria-label={config.nome}
-      className={`flex flex-col font-display font-extrabold leading-none tracking-wide ${className}`}
+      className={`flex flex-col bg-ouro px-3 py-2 font-display font-extrabold leading-none tracking-wide ${className}`}
       style={{ fontSize: altura * 0.5 }}
     >
       <span className="text-white">{primeira.toUpperCase()}</span>
-      <span className="text-ouro" style={{ fontSize: '0.62em', letterSpacing: '0.22em', marginTop: '0.2em' }}>
+      <span className="text-white" style={{ fontSize: '0.62em', letterSpacing: '0.22em', marginTop: '0.2em' }}>
         {resto.join(' ').toUpperCase()}
       </span>
     </span>

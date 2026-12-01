@@ -2,14 +2,14 @@
 @custom-variant hover-capaz (@media (hover: hover) and (pointer: fine));
 
 @theme {
-  --color-grafite: #25272a;
-  --color-grafite-2: #2f3236;
-  --color-creme: #f6f3ec;
-  --color-creme-2: #ebe6da;
-  --color-tinta: #1d1f21;
-  --color-ouro: #d4a233; /* ajustar ao tom real da logo quando o arquivo chegar */
-  --color-ouro-claro: #e0b44f;
-  --font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --color-grafite: #0B0B0C;
+  --color-grafite-2: #151517;
+  --color-creme: #0B0B0C;
+  --color-creme-2: #151517;
+  --color-tinta: #FFFFFF;
+  --color-ouro: #D10F14; /* o valor real vem de config.cores (main.jsx) */
+  --color-ouro-claro: #D10F14;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
   --font-texto: 'Inter', system-ui, sans-serif;
   --ease-saida: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -24,7 +24,8 @@
     overflow-x: clip;
   }
   h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
-  ::selection { background: var(--color-ouro); color: var(--color-grafite); }
+  h1, h2, h4, .font-display { font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; }
+  ::selection { background: var(--color-ouro); color: #fff; }
   :focus-visible { outline: 3px solid var(--color-ouro); outline-offset: 3px; }
   section[id] { scroll-margin-top: 4rem; }
 }

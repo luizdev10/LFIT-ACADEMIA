@@ -1,8 +1,8 @@
 const estilos = {
-  ouro: 'bg-ouro text-grafite hover-capaz:hover:bg-ouro-claro',
-  escuro: 'bg-grafite text-white hover-capaz:hover:bg-tinta',
-  contornoClaro: 'border border-tinta/25 text-tinta hover-capaz:hover:border-tinta/60',
-  contornoEscuro: 'border border-white/25 text-white hover-capaz:hover:border-white/60',
+  ouro: 'bg-ouro text-white hover-capaz:hover:brightness-110',
+  escuro: 'bg-grafite text-white hover-capaz:hover:brightness-125',
+  contornoClaro: 'border-2 border-ouro bg-grafite text-white hover-capaz:hover:bg-ouro',
+  contornoEscuro: 'border-2 border-ouro text-white hover-capaz:hover:bg-ouro',
 }
 
 export default function Button({ href, variante = 'ouro', pequeno = false, className = '', children, ...rest }) {

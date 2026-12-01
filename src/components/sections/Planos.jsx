@@ -14,14 +14,14 @@ function precoDo(plano) {
 function Linha({ plano }) {
   return (
     <li
-      className={`transition-colors duration-200 hover-capaz:hover:bg-creme grid gap-3 rounded-lg border bg-white p-4 sm:grid-cols-[1fr_auto_auto] sm:items-center sm:gap-6 sm:rounded-none sm:border-0 sm:px-6 sm:py-4 ${
+      className={`transition-colors duration-200 hover-capaz:hover:bg-creme grid gap-3 rounded-lg border bg-grafite-2 p-4 sm:grid-cols-[1fr_auto_auto] sm:items-center sm:gap-6 sm:rounded-none sm:border-0 sm:px-6 sm:py-4 ${
         plano.destaque ? 'border-ouro sm:bg-ouro/10' : 'border-tinta/10'
       }`}
     >
       <div>
         <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-semibold leading-snug">
           {plano.nome}
-          {plano.destaque && <span className="rounded bg-ouro px-2 py-0.5 text-xs font-bold text-grafite">{t.selo}</span>}
+          {plano.destaque && <span className="rounded bg-ouro px-2 py-0.5 text-xs font-bold text-white">{t.selo}</span>}
         </h3>
         {plano.observacao && <p className="mt-1 text-sm text-tinta/65">{plano.observacao}</p>}
       </div>
@@ -71,7 +71,7 @@ export default function Planos() {
                   onClick={() => setAtivo(g)}
                   onKeyDown={(e) => aoTeclar(e, i)}
                   className={`btn min-h-11 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold ${
-                    selecionada ? 'bg-grafite text-white' : 'border border-tinta/20 text-tinta hover-capaz:hover:border-tinta/50'
+                    selecionada ? 'bg-ouro text-white' : 'border border-tinta/20 text-tinta hover-capaz:hover:border-tinta/50'
                   }`}
                 >
                   {g}
@@ -86,7 +86,7 @@ export default function Planos() {
             id="painel-planos"
             role="tabpanel"
             aria-labelledby={`aba-${grupos.indexOf(ativo)}`}
-            className="grid gap-3 sm:gap-0 sm:divide-y sm:divide-tinta/10 sm:overflow-hidden sm:rounded-lg sm:border sm:border-tinta/10 sm:bg-white"
+            className="grid gap-3 sm:gap-0 sm:divide-y sm:divide-tinta/10 sm:overflow-hidden sm:rounded-lg sm:border sm:border-tinta/10 sm:bg-grafite-2"
           >
             {config.planos
               .filter((p) => p.grupo === ativo)

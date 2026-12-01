@@ -7,7 +7,7 @@ import SectionTitle from '../ui/SectionTitle'
 export default function Localizacao() {
   const t = config.textos.localizacao
   return (
-    <section id="localizacao" className="divisor-diag relative bg-grafite px-5 py-16 text-white md:py-24">
+    <section id="localizacao" className="divisor-diag relative bg-grafite-2 px-5 py-16 text-white md:py-24">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:gap-16">
         <Reveal>
           <SectionTitle escuro>{t.titulo}</SectionTitle>
@@ -26,7 +26,7 @@ export default function Localizacao() {
 
         {config.horarios.length > 0 && (
           <Reveal delay={120}>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-ouro">{t.horarios}</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">{t.horarios}</h3>
             <ul className="mt-4 divide-y divide-white/10 rounded-lg border border-white/12">
               {config.horarios.map((h) => (
                 <li key={h.rotulo} className="flex items-center justify-between gap-4 px-5 py-4">

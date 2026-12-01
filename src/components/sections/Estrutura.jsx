@@ -1,6 +1,5 @@
 import { config } from '../../config'
-import { asset } from '../../lib/asset'
-import Reveal from '../ui/Reveal'
+import ImagemMascara from '../ui/ImagemMascara'
 import SectionTitle from '../ui/SectionTitle'
 
 // Formas por quantidade de fotos, para o grid nunca deixar buracos.
@@ -22,12 +21,11 @@ export default function Estrutura() {
         <SectionTitle>{config.textos.estrutura.titulo}</SectionTitle>
         <div className={`mt-8 grid gap-3 md:grid-cols-12 ${fotos.length === 3 ? 'md:min-h-[32rem]' : ''}`}>
           {fotos.map((f, i) => (
-            <Reveal key={f.src} delay={i * 70} className={`relative overflow-hidden rounded-lg bg-creme-2 ${formas[i]}`}>
-              <img src={asset(f.src)} alt={f.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <ImagemMascara key={f.src} src={f.src} alt={f.alt} className={`relative overflow-hidden rounded-lg bg-creme-2 ${formas[i]}`}>
               {f.legenda && (
-                <span className="absolute bottom-0 left-0 rounded-tr-lg bg-grafite px-4 py-2 text-sm font-semibold text-white">{f.legenda}</span>
+                <span className="absolute bottom-0 left-0 rounded-tr-lg bg-ouro px-4 py-2 text-sm font-semibold text-white">{f.legenda}</span>
               )}
-            </Reveal>
+            </ImagemMascara>
           ))}
         </div>
       </div>

@@ -35,7 +35,7 @@ export default function Header() {
               key={l.rota}
               href={`#/${l.rota}`}
               onClick={aoClicarRota(l.rota)}
-              className="flex min-h-11 items-center px-3 text-sm font-medium text-white/80 hover:text-ouro"
+              className="flex min-h-11 items-center px-3 text-sm font-medium text-white/80 hover:text-white hover:underline"
             >
               {l.texto}
             </a>

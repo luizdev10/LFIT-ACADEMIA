@@ -10,10 +10,12 @@ import ChamadaFinal from './components/sections/ChamadaFinal'
 import Estrutura from './components/sections/Estrutura'
 import Localizacao from './components/sections/Localizacao'
 import Faq from './components/sections/Faq'
-import { irParaSecao, useRota } from './lib/rota'
+import PageTransition from './components/ui/PageTransition'
+import { irParaSecao, useRota, usePagina } from './lib/rota'
 
 export default function App() {
   const rota = useRota()
+  const pagina = usePagina()
   const primeiraVez = useRef(true)
 
   useEffect(() => {
@@ -39,6 +41,7 @@ export default function App() {
   return (
     <>
       <Header />
+      <PageTransition pagina={pagina}>
       <main>
         <Hero />
         <HorariosFaixa />
@@ -49,6 +52,7 @@ export default function App() {
         <Localizacao />
         <Faq />
       </main>
+      </PageTransition>
       <Footer />
       <WhatsAppFloat />
     </>

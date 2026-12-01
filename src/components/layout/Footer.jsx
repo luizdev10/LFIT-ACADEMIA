@@ -14,11 +14,11 @@ export default function Footer() {
             <address className="mt-2 not-italic leading-relaxed text-white/75">{config.endereco}</address>
           </div>
           <div className="flex flex-col">
-            <a href={linkWhatsapp} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:text-ouro">
+            <a href={linkWhatsapp} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:text-white hover:underline">
               WhatsApp {formatarTelefone(config.whatsapp)}
             </a>
             {config.instagram && (
-              <a href={config.instagramLink} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:text-ouro">
+              <a href={config.instagramLink} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:text-white hover:underline">
                 Instagram @{config.instagram}
               </a>
             )}

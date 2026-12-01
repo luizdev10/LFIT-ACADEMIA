@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { config, linkWhatsappModalidade } from '../../config'
+import { asset } from '../../lib/asset'
 import Reveal from '../ui/Reveal'
 import SectionTitle from '../ui/SectionTitle'
 
@@ -22,18 +23,18 @@ function Seta({ direcao, rotulo, onClick }) {
 
 function Card({ m }) {
   return (
-    <article className="flex w-[17rem] shrink-0 snap-start flex-col rounded-lg border border-white/12 bg-grafite-2 p-5 transition-[transform,border-color] duration-200 hover-capaz:hover:-translate-y-1 hover-capaz:hover:border-ouro/60 sm:w-72">
+    <article className="flex w-[17rem] shrink-0 snap-start flex-col rounded-lg border border-white/15 bg-grafite p-5 transition-[transform,border-color] duration-200 hover-capaz:hover:-translate-y-1 hover-capaz:hover:border-ouro sm:w-72">
       <h4 className="font-display text-xl font-semibold leading-snug">{m.nome}</h4>
       {m.descricao && <p className="mt-2 text-sm leading-relaxed text-white/70">{m.descricao}</p>}
       {m.horarios && <p className="mt-3 text-sm font-medium text-white">{m.horarios}</p>}
       {m.experimental && (
-        <p className="mt-3 self-start rounded bg-ouro px-2 py-1 text-xs font-bold leading-snug text-grafite">{t.selo}</p>
+        <p className="mt-3 self-start rounded bg-ouro px-2 py-1 text-xs font-bold leading-snug text-white">{t.selo}</p>
       )}
       <a
         href={linkWhatsappModalidade(m.nome)}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-auto flex min-h-11 items-center pt-4 text-sm font-semibold text-ouro hover:underline"
+        className="mt-auto flex min-h-11 items-center pt-4 text-sm font-semibold text-white underline decoration-ouro decoration-2 underline-offset-4"
       >
         {t.acao}
       </a>
@@ -48,14 +49,28 @@ export default function Modalidades() {
   const rolar = (sentido) => trilho.current?.scrollBy({ left: sentido * 304, behavior: 'smooth' })
 
   return (
-    <section id="modalidades" className="divisor-diag relative bg-grafite px-5 py-16 text-white md:py-24">
+    <section id="modalidades" className="divisor-diag relative isolate overflow-hidden bg-grafite-2 px-5 py-16 text-white md:py-24">
+      {config.fotoModalidades?.src && (
+        <>
+          {/* Em preto e branco, para a foto não trazer outras cores além da paleta. */}
+          <img
+            src={asset(config.fotoModalidades.src)}
+            alt={config.fotoModalidades.alt}
+            loading="lazy"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-center grayscale"
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grafite/60" />
+        </>
+      )}
       <div className="mx-auto max-w-6xl">
         <div className="flex items-end justify-between gap-6">
           <SectionTitle escuro apoio={t.apoio}>{t.titulo}</SectionTitle>
-          <div className="flex gap-2">
-            <Seta direcao={-1} rotulo={t.anterior} onClick={() => rolar(-1)} />
-            <Seta direcao={1} rotulo={t.proximo} onClick={() => rolar(1)} />
-          </div>
+          {config.modalidades.length > 4 && (
+            <div className="flex gap-2">
+              <Seta direcao={-1} rotulo={t.anterior} onClick={() => rolar(-1)} />
+              <Seta direcao={1} rotulo={t.proximo} onClick={() => rolar(1)} />
+            </div>
+          )}
         </div>
 
         <Reveal>
@@ -68,7 +83,7 @@ export default function Modalidades() {
           >
             {grupos.map((g) => (
               <div key={g} className="flex shrink-0 flex-col">
-                <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-ouro">{g}</h3>
+                <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white border-l-4 border-ouro pl-2">{g}</h3>
                 <div className="flex flex-1 gap-3">
                   {config.modalidades
                     .filter((m) => m.grupo === g)
