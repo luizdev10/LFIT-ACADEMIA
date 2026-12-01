@@ -18,6 +18,6 @@ function metaDoConfig() {
 }
 
 export default defineConfig({
-  base: '/icarosacademi/',
+  base: '/LFIT-ACADEMIA/',
   plugins: [react(), tailwindcss(), metaDoConfig()],
 })
