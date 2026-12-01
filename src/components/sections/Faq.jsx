@@ -18,8 +18,8 @@ export default function Faq() {
   return (
     <section id="duvidas" className="divisor-diag relative bg-creme px-5 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle>{config.textos.faq.titulo}</SectionTitle>
-        <div className="mt-8 grid max-w-3xl gap-2">
+        <SectionTitle centro>{config.textos.faq.titulo}</SectionTitle>
+        <div className="mx-auto mt-8 grid max-w-3xl gap-2">
           {faq.map((f, i) => {
             const ativo = aberto === i
             return (

@@ -15,7 +15,17 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; overflow-x: clip; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    /* Barra de rolagem na paleta do site: trilho preto, barra vermelha. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ouro) var(--color-grafite);
+  }
+  html::-webkit-scrollbar { width: 10px; }
+  html::-webkit-scrollbar-track { background: var(--color-grafite); }
+  html::-webkit-scrollbar-thumb { background: var(--color-ouro); border-radius: 5px; border: 2px solid var(--color-grafite); }
+  html::-webkit-scrollbar-thumb:hover { filter: brightness(1.15); }
   body {
     font-family: var(--font-texto);
     background: var(--color-creme);
