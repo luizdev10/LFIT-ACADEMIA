@@ -130,7 +130,7 @@ export const config = {
   planos: [],
 
   // Só entram as fotos com src preenchido; o arquivo fica em public/.
-  fotos: [{ src: '/fachada.webp', alt: 'Fachada da LFIT Academia', legenda: 'Fachada da LFIT' }],
+  fotos: [{ src: '/fachada.webp', alt: 'Salão de musculação da LFIT Academia', legenda: 'Salão da LFIT' }],
 
   // usarHorarios: true monta a resposta a partir de config.horarios.
   // Só respostas com dados já informados pela academia.

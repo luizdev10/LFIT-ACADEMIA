@@ -7,7 +7,6 @@ import HorariosFaixa from './components/sections/HorariosFaixa'
 import Planos from './components/sections/Planos'
 import Modalidades from './components/sections/Modalidades'
 import ChamadaFinal from './components/sections/ChamadaFinal'
-import Estrutura from './components/sections/Estrutura'
 import Localizacao from './components/sections/Localizacao'
 import Faq from './components/sections/Faq'
 import PageTransition from './components/ui/PageTransition'
@@ -48,7 +47,6 @@ export default function App() {
         <Planos />
         <Modalidades />
         <ChamadaFinal />
-        <Estrutura />
         <Localizacao />
         <Faq />
       </main>
